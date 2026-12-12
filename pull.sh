@@ -80,6 +80,9 @@ pull_existing "${HOME}/.local/share/applications" desktop/applications
 pull_file "${HOME}/.config/mimeapps.list" desktop/mimeapps.list
 pull_dconf gnome/settings.dconf
 
+echo "scripts:"
+pull_file "${HOME}/.local/bin/reinstall-backup.sh" backup/reinstall-backup.sh
+
 echo "system:"
 pull_file /etc/systemd/zram-generator.conf zram/zram-generator.conf
 

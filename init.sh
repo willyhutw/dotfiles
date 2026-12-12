@@ -273,8 +273,14 @@ function installProgs {
   done
 }
 
+function config_backup {
+  # btrfs 外接碟備份腳本(fat1 → fat2),見 wiki btrfs-usb-backup
+  mkdir -p ${HOME}/.local/bin
+  install -m 0755 backup/reinstall-backup.sh ${HOME}/.local/bin/reinstall-backup.sh
+}
+
 function configProgs {
-  local progs=(alacritty fcitx5 fonts gnome mangohud nerdfonts nvim tmux tpm zram)
+  local progs=(alacritty backup fcitx5 fonts gnome mangohud nerdfonts nvim tmux tpm zram)
   for prog in "${progs[@]}"; do
     echo "configuring ${prog} ..."
     config_${prog}
